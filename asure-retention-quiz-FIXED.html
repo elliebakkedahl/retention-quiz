@@ -1,0 +1,322 @@
+<!-- ============================================================ -->
+<!-- Asure Retention Risk Assessment — HubSpot Custom HTML Module -->
+<!-- Paste everything below into a Custom HTML module             -->
+<!-- ============================================================ -->
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+#asure-quiz{font-family:'Open Sans',sans-serif;background:#f5f7fa;color:#1a1a2e;width:100%;}
+#asure-quiz *{box-sizing:border-box;margin:0;padding:0;}
+#asure-quiz .aq-hero{background:linear-gradient(135deg,#213265 0%,#1a2850 100%);padding:3.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;}
+#asure-quiz .aq-hero-label{display:inline-block;background:rgba(71,195,211,0.15);color:#47C3D3;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:1.2rem;border:1px solid rgba(71,195,211,0.25);}
+#asure-quiz .aq-hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(26px,5vw,42px);font-weight:700;color:#fff;line-height:1.15;margin-bottom:1rem;}
+#asure-quiz .aq-hero h1 span{color:#47C3D3;}
+#asure-quiz .aq-hero-sub{font-size:15px;color:rgba(255,255,255,0.65);max-width:480px;margin:0 auto 1.5rem;line-height:1.6;font-style:italic;}
+#asure-quiz .aq-scale-guide{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 18px;font-size:13px;color:rgba(255,255,255,0.7);}
+#asure-quiz .aq-scale-guide strong{color:#fff;margin:0 4px;}
+#asure-quiz .aq-progress-wrap{background:#fff;border-bottom:1px solid #e0e2e6;padding:1rem 2rem;}
+#asure-quiz .aq-progress-info{display:flex;justify-content:space-between;font-size:12px;color:#717073;margin-bottom:8px;font-weight:500;}
+#asure-quiz .aq-progress-info span:last-child{color:#068FBE;font-weight:600;}
+#asure-quiz .aq-progress-bar{height:5px;background:#eaecf0;border-radius:3px;overflow:hidden;}
+#asure-quiz .aq-progress-fill{height:100%;background:linear-gradient(90deg,#068FBE,#47C3D3);border-radius:3px;transition:width 0.35s ease;width:0%;}
+#asure-quiz .aq-main{max-width:760px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+#asure-quiz .aq-section{background:#fff;border-radius:14px;border:1px solid #e0e2e6;margin-bottom:1.5rem;overflow:hidden;box-shadow:0 2px 8px rgba(33,50,101,0.05);}
+#asure-quiz .aq-section-header{display:flex;align-items:center;gap:14px;padding:1.2rem 1.5rem;background:linear-gradient(90deg,rgba(6,143,190,0.06),transparent);border-bottom:1px solid #e0e2e6;}
+#asure-quiz .aq-section-num{width:30px;height:30px;border-radius:8px;background:#068FBE;color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+#asure-quiz .aq-section-title{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:#213265;letter-spacing:0.04em;text-transform:uppercase;}
+#asure-quiz .aq-question{padding:1.2rem 1.5rem;border-bottom:1px solid #f4f5f7;}
+#asure-quiz .aq-question:last-child{border-bottom:none;}
+#asure-quiz .aq-question-text{font-size:14px;color:#1a1a2e;line-height:1.55;margin-bottom:14px;font-weight:500;}
+#asure-quiz .aq-scale-row{display:flex;gap:8px;width:100%;}
+#asure-quiz .aq-scale-col{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;}
+#asure-quiz .aq-scale-lbl{font-size:10px;color:#ADAFB2;text-align:center;line-height:1.2;}
+#asure-quiz .aq-btn{height:42px;border-radius:10px;border:1.5px solid #e0e2e6;background:#f5f7fa;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:#717073;transition:all 0.15s;width:100%;}
+#asure-quiz .aq-btn:hover{border-color:#068FBE;color:#068FBE;background:rgba(6,143,190,0.06);}
+#asure-quiz .aq-btn.selected{background:rgba(6,143,190,0.12);border-color:#068FBE;color:#068FBE;}
+#asure-quiz .aq-submit-wrap{text-align:center;padding:1rem 0 0;}
+#asure-quiz .aq-submit-btn{background:#068FBE;color:#fff;border:none;padding:16px 40px;border-radius:12px;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(6,143,190,0.3);}
+#asure-quiz .aq-submit-btn:hover:not(:disabled){background:#0577a0;transform:translateY(-2px);}
+#asure-quiz .aq-submit-btn:disabled{background:#ADAFB2;cursor:not-allowed;box-shadow:none;transform:none;}
+#asure-quiz .aq-submit-note{font-size:12px;color:#717073;margin-top:10px;}
+#asure-quiz #aq-results{display:none;}
+#asure-quiz .aq-score-card{background:linear-gradient(135deg,#213265 0%,#1a2850 100%);border-radius:16px;padding:2.5rem;text-align:center;color:#fff;margin-bottom:2rem;}
+#asure-quiz .aq-score-label-top{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#47C3D3;margin-bottom:0.75rem;}
+#asure-quiz .aq-score-big{font-family:'Montserrat',sans-serif;font-size:86px;font-weight:700;line-height:1;color:#fff;}
+#asure-quiz .aq-score-big span{font-size:28px;color:rgba(255,255,255,0.45);font-weight:600;}
+#asure-quiz .aq-risk-pill{display:inline-block;margin-top:1.2rem;padding:8px 24px;border-radius:24px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;}
+#asure-quiz .risk-low{background:rgba(127,188,66,0.2);color:#a8e063;border:1px solid rgba(127,188,66,0.35);}
+#asure-quiz .risk-mid{background:rgba(253,190,93,0.2);color:#FDBE5D;border:1px solid rgba(253,190,93,0.35);}
+#asure-quiz .risk-high{background:rgba(233,42,50,0.2);color:#ff8589;border:1px solid rgba(233,42,50,0.35);}
+#asure-quiz .aq-breakdown-card{background:#fff;border-radius:14px;border:1px solid #e0e2e6;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 2px 8px rgba(33,50,101,0.05);}
+#asure-quiz .aq-breakdown-title{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#213265;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1.25rem;}
+#asure-quiz .aq-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+#asure-quiz .aq-bar-label{font-size:12px;color:#717073;width:195px;flex-shrink:0;line-height:1.3;font-weight:500;}
+#asure-quiz .aq-bar-track{flex:1;height:8px;background:#f0f2f6;border-radius:4px;overflow:hidden;}
+#asure-quiz .aq-bar-fill{height:100%;border-radius:4px;transition:width 0.7s cubic-bezier(0.34,1.56,0.64,1);width:0%;}
+#asure-quiz .aq-bar-val{font-size:12px;font-weight:700;color:#213265;min-width:32px;text-align:right;}
+#asure-quiz .aq-insight-card{background:#fff;border-radius:14px;border:1px solid #e0e2e6;padding:1.25rem 1.5rem;margin-bottom:1rem;display:flex;gap:14px;align-items:flex-start;box-shadow:0 2px 8px rgba(33,50,101,0.05);}
+#asure-quiz .aq-insight-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+#asure-quiz .aq-dot-green{background:#7FBC42;}
+#asure-quiz .aq-dot-amber{background:#E8A820;}
+#asure-quiz .aq-dot-red{background:#E92A32;}
+#asure-quiz .aq-dot-blue{background:#068FBE;}
+#asure-quiz .aq-insight-heading{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:#213265;margin-bottom:5px;}
+#asure-quiz .aq-insight-text{font-size:13px;color:#717073;line-height:1.6;}
+#asure-quiz .aq-expert-banner{background:linear-gradient(135deg,#213265,#1a2850);border-radius:14px;padding:1.5rem;margin-top:2rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+#asure-quiz .aq-expert-text{flex:1;min-width:200px;}
+#asure-quiz .aq-expert-heading{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:0.4rem;}
+#asure-quiz .aq-expert-body{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;}
+#asure-quiz .aq-talk-btn{flex-shrink:0;padding:13px 24px;border-radius:10px;border:none;background:#068FBE;color:#fff;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(6,143,190,0.4);}
+#asure-quiz .aq-print-btn{width:100%;padding:14px;border-radius:12px;border:1.5px solid #068FBE;background:transparent;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:#068FBE;cursor:pointer;margin-bottom:10px;margin-top:1rem;}
+#asure-quiz .aq-restart-btn{width:100%;padding:14px;border-radius:12px;border:1.5px solid #e0e2e6;background:transparent;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;color:#213265;cursor:pointer;}
+#asure-quiz .aq-insight-highlight{border-color:#068FBE;background:rgba(6,143,190,0.04);}
+@media print{#asure-quiz .aq-progress-wrap,#asure-quiz .aq-print-btn,#asure-quiz .aq-restart-btn,#asure-quiz .aq-expert-banner{display:none!important;}}
+@media(max-width:520px){#asure-quiz .aq-btn{font-size:11px;}#asure-quiz .aq-bar-label{width:130px;}}
+</style>
+
+<div id="asure-quiz">
+
+  <!-- SURVEY -->
+  <div id="aq-survey">
+    <div class="aq-hero">
+      <div class="aq-hero-label">People &amp; HR Intelligence</div>
+      <h1>How strong is your<br><span>retention foundation?</span></h1>
+      <p class="aq-hero-sub">Answer each question honestly based on what actually happens — not what should happen.</p>
+      <div class="aq-scale-guide">
+        <strong>1</strong> Not true at all &nbsp;·&nbsp; <strong>2</strong> Rarely &nbsp;·&nbsp; <strong>3</strong> Sometimes &nbsp;·&nbsp; <strong>4</strong> Mostly &nbsp;·&nbsp; <strong>5</strong> Always true
+      </div>
+    </div>
+
+    <div class="aq-progress-wrap">
+      <div class="aq-progress-info">
+        <span id="aq-progress-label">0 of 15 questions answered</span>
+        <span id="aq-progress-pct">0%</span>
+      </div>
+      <div class="aq-progress-bar"><div class="aq-progress-fill" id="aq-progress-fill"></div></div>
+    </div>
+
+    <div class="aq-main">
+      <div id="aq-sections-container"></div>
+      <div class="aq-submit-wrap">
+        <button class="aq-submit-btn" id="aq-submit-btn" disabled onclick="aqShowResults()">View My Retention Risk Score &rarr;</button>
+        <p class="aq-submit-note" id="aq-submit-note">Answer all 15 questions to see your score</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="aq-results">
+    <div class="aq-main">
+      <div class="aq-score-card">
+        <div class="aq-score-label-top">Your Retention Risk Score</div>
+        <div class="aq-score-big" id="aq-total-num">&mdash;<span>/75</span></div>
+        <div class="aq-risk-pill" id="aq-risk-pill"></div>
+      </div>
+      <div class="aq-breakdown-card">
+        <div class="aq-breakdown-title">Section breakdown</div>
+        <div id="aq-section-bars"></div>
+      </div>
+      <div id="aq-insights"></div>
+      <button class="aq-print-btn" onclick="window.print()">&#128424; Print my results</button>
+      <button class="aq-restart-btn" onclick="aqRestart()">&#8634; Retake the assessment</button>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="aq-modal" onclick="aqCloseModal(event)" style="display:none;position:fixed;inset:0;background:rgba(17,25,33,0.6);z-index:9999;align-items:center;justify-content:center;padding:1.5rem;">
+    <div id="aq-modal-inner" style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:2rem 2rem 1.5rem;position:relative;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(17,25,33,0.25);">
+      <button onclick="aqCloseModal()" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:#717073;line-height:1;">&times;</button>
+      <h2 style="font-family:Montserrat,sans-serif;font-size:22px;font-weight:700;color:#213265;margin-bottom:0.4rem;line-height:1.2;">Connect with an HR Expert</h2>
+      <p style="font-size:13px;color:#717073;margin-bottom:1.5rem;line-height:1.6;">Our HR experts are ready to help you act on your results. Share your details and we'll be in touch to walk through your score and next steps.</p>
+      <div id="aq-hs-form"></div>
+    </div>
+  </div>
+
+</div>
+
+<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+
+<script>
+(function() {
+
+  var sections = [
+    { title: "Visibility & Early Warning Signs", questions: ["I would know who might leave before they resigned.","Employees openly share concerns before they become serious issues.","When someone leaves, the reason is never a surprise."] },
+    { title: "Manager Effectiveness & Accountability", questions: ["Our managers are truly equipped, not just promoted, to lead people.","We hold managers accountable for retention, not just performance results.","Poor management behaviour is addressed quickly, not tolerated."] },
+    { title: "Growth, Development & Career Reality", questions: ["Employees clearly understand how they can grow here.","We proactively develop people rather than reacting when they disengage.","High performers have reasons to stay beyond compensation."] },
+    { title: "Consistency, Fairness & Systems", questions: ["Performance expectations are applied consistently across the business.","Pay, promotions, and recognition are perceived as fair, not political.","We have clear people processes, not just tribal knowledge."] },
+    { title: "Ownership & Time Reality", questions: ["I personally have enough time to strategically focus on people issues.","Our HR approach is proactive, not reactive or compliance-only.","If turnover increased by 10%, I know exactly where I would start fixing it."] }
+  ];
+
+  var barColors = ['#068FBE','#47C3D3','#7FBC42','#FDBE5D','#213265'];
+  var answers = {};
+  var answered = 0;
+  var hsFormLoaded = false;
+
+  function build() {
+    var container = document.getElementById('aq-sections-container');
+    container.innerHTML = '';
+    var qi = 0;
+    sections.forEach(function(sec, si) {
+      var card = document.createElement('div');
+      card.className = 'aq-section';
+      var hdr = '<div class="aq-section-header"><div class="aq-section-num">'+(si+1)+'</div><div class="aq-section-title">'+sec.title+'</div></div>';
+      card.innerHTML = hdr;
+      sec.questions.forEach(function(q, qi2) {
+        var id = 'aq_q'+qi;
+        var div = document.createElement('div');
+        div.className = 'aq-question';
+        var labels = ['Not at all','Rarely','Sometimes','Mostly','Always true'];
+        var btns = [1,2,3,4,5].map(function(v, idx) {
+          return '<div class="aq-scale-col"><button class="aq-btn" id="'+id+'_'+v+'" onclick="aqPick(\''+id+'\','+v+','+si+',this)">'+v+'</button><span class="aq-scale-lbl">'+labels[idx]+'</span></div>';
+        }).join('');
+        div.innerHTML = '<div class="aq-question-text">'+q+'</div><div class="aq-scale-row">'+btns+'</div>';
+        card.appendChild(div);
+        qi++;
+      });
+      container.appendChild(card);
+    });
+  }
+
+  window.aqPick = function(id, val, si, btn) {
+    if (!answers[id]) answered++;
+    answers[id] = val;
+    for (var v = 1; v <= 5; v++) {
+      var b = document.getElementById(id+'_'+v);
+      if (b) b.className = 'aq-btn';
+    }
+    btn.className = 'aq-btn selected';
+    var pct = Math.round((answered / 15) * 100);
+    document.getElementById('aq-progress-label').textContent = answered+' of 15 questions answered';
+    document.getElementById('aq-progress-pct').textContent = pct+'%';
+    document.getElementById('aq-progress-fill').style.width = pct+'%';
+    var sb = document.getElementById('aq-submit-btn');
+    sb.disabled = answered < 15;
+    if (answered === 15) document.getElementById('aq-submit-note').textContent = 'All questions answered — ready to see your score!';
+    try { sessionStorage.setItem('aq_answers', JSON.stringify(answers)); sessionStorage.setItem('aq_answered', answered); } catch(e) {}
+  };
+
+  window.aqShowResults = function() {
+    var secScores = sections.map(function(_, si) {
+      var t = 0;
+      for (var i = si*3; i < si*3+3; i++) t += (answers['aq_q'+i] || 0);
+      return t;
+    });
+    var total = secScores.reduce(function(a,b){return a+b;}, 0);
+    document.getElementById('aq-survey').style.display = 'none';
+    var res = document.getElementById('aq-results');
+    res.style.display = 'block';
+    document.getElementById('aq-total-num').innerHTML = total+'<span>/75</span>';
+    var rClass, rText;
+    if (total >= 60) { rClass='risk-low'; rText='🟢 Low Visible Risk · Score 60–75'; }
+    else if (total >= 45) { rClass='risk-mid'; rText='🟡 Moderate Risk · Score 45–59'; }
+    else { rClass='risk-high'; rText='🔴 High Retention Risk · Score below 45'; }
+    var pill = document.getElementById('aq-risk-pill');
+    pill.className = 'aq-risk-pill '+rClass;
+    pill.textContent = rText;
+    var barsDiv = document.getElementById('aq-section-bars');
+    barsDiv.innerHTML = '';
+    secScores.forEach(function(s, i) {
+      var row = document.createElement('div');
+      row.className = 'aq-bar-row';
+      row.innerHTML = '<div class="aq-bar-label">'+sections[i].title+'</div><div class="aq-bar-track"><div class="aq-bar-fill" id="aq-bf'+i+'" style="background:'+barColors[i]+'"></div></div><div class="aq-bar-val">'+s+'/15</div>';
+      barsDiv.appendChild(row);
+    });
+    setTimeout(function() {
+      secScores.forEach(function(s, i) {
+        var el = document.getElementById('aq-bf'+i);
+        if (el) el.style.width = Math.round((s/15)*100)+'%';
+      });
+    }, 80);
+    var minIdx = secScores.indexOf(Math.min.apply(null, secScores));
+    var maxIdx = secScores.indexOf(Math.max.apply(null, secScores));
+    var mainText, mainDot;
+    if (total >= 60) { mainDot='aq-dot-green'; mainText='Wow — you seem to be in a really good place! That\'s great to see. But even strong foundations can have blind spots, especially as your business grows. Want to be sure? Connect with an Asure HR expert to validate what\'s working and make sure it stays that way.'; }
+    else if (total >= 45) { mainDot='aq-dot-amber'; mainText='Talent risk exists but hasn\'t surfaced visibly yet. Turnover, if it comes, will feel sudden — but the signs are already present. Now is the window to act before it becomes a crisis.'; }
+    else { mainDot='aq-dot-red'; mainText='Your business is highly dependent on people who may be quietly disengaging. Losing even one key person could cause real disruption. Immediate, focused action on your weakest areas is warranted.'; }
+    var insightsDiv = document.getElementById('aq-insights');
+    var hiddenCard = total >= 60 ? '<div class="aq-insight-card aq-insight-highlight"><div class="aq-insight-dot aq-dot-blue"></div><div><div class="aq-insight-heading">But every business has a hidden vulnerability</div><div class="aq-insight-text">Most businesses that score this well still have one blind spot — something that looks fine on the surface but could become a retention risk as you grow or face change. Do you know yours?</div></div></div>' : '';
+    insightsDiv.innerHTML = '<div class="aq-insight-card"><div class="aq-insight-dot '+mainDot+'"></div><div><div class="aq-insight-heading">'+(total>=60?"You’re in a good place — let’s keep it that way":"What this means for your business")+'</div><div class="aq-insight-text">'+mainText+'</div></div></div>'+hiddenCard+'<div class="aq-insight-card"><div class="aq-insight-dot aq-dot-amber"></div><div><div class="aq-insight-heading">Biggest opportunity: '+sections[minIdx].title+'</div><div class="aq-insight-text">Targeted focus here is likely to have the highest impact on overall retention.</div></div></div><div class="aq-insight-card"><div class="aq-insight-dot aq-dot-green"></div><div><div class="aq-insight-heading">Strongest area: '+sections[maxIdx].title+'</div><div class="aq-insight-text">This is your most solid foundation — protect and build on it as you address weaker areas.</div></div></div><div class="aq-expert-banner"><div class="aq-expert-text"><div class="aq-expert-heading">Not sure where to start?</div><div class="aq-expert-body">That\'s exactly why our HR experts exist. Whether your score is high or low, knowing what to do next is the hard part. Book a free conversation and we\'ll help you turn these results into a real action plan.</div></div><button class="aq-talk-btn" onclick="aqOpenModal()">Talk to an expert →</button></div>';
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  window.aqOpenModal = function() {
+    var modal = document.getElementById('aq-modal');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    if (!hsFormLoaded) {
+      hsFormLoaded = true;
+      if (window.hbspt) {
+        hbspt.forms.create({ portalId:"3221563", formId:"95a973c3-f5f7-4ce0-8572-87b19152cef8", region:"na1", target:"#aq-hs-form" });
+      } else {
+        document.getElementById('aq-hs-form').innerHTML = '<p style="font-size:13px;color:#717073;text-align:center;padding:1rem;">Loading form...</p>';
+        var interval = setInterval(function() {
+          if (window.hbspt) {
+            clearInterval(interval);
+            hbspt.forms.create({ portalId:"3221563", formId:"95a973c3-f5f7-4ce0-8572-87b19152cef8", region:"na1", target:"#aq-hs-form" });
+          }
+        }, 200);
+      }
+    }
+  };
+
+  window.aqCloseModal = function(e) {
+    if (e && e.target !== document.getElementById('aq-modal')) return;
+    document.getElementById('aq-modal').style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  window.aqRestart = function() {
+    answers = {}; answered = 0;
+    try { sessionStorage.removeItem('aq_answers'); sessionStorage.removeItem('aq_answered'); } catch(e) {}
+    document.getElementById('aq-results').style.display = 'none';
+    document.getElementById('aq-survey').style.display = 'block';
+    document.getElementById('aq-progress-fill').style.width = '0%';
+    document.getElementById('aq-progress-label').textContent = '0 of 15 questions answered';
+    document.getElementById('aq-progress-pct').textContent = '0%';
+    document.getElementById('aq-submit-btn').disabled = true;
+    document.getElementById('aq-submit-note').textContent = 'Answer all 15 questions to see your score';
+    build();
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var m = document.getElementById('aq-modal');
+      if (m) {
+        m.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    }
+  });
+
+  // Restore session
+  try {
+    var saved = sessionStorage.getItem('aq_answers');
+    var savedCount = sessionStorage.getItem('aq_answered');
+    if (saved && savedCount) {
+      var restored = JSON.parse(saved);
+      answered = parseInt(savedCount);
+      Object.assign(answers, restored);
+    }
+  } catch(e) {}
+
+  build();
+
+  if (answered > 0) {
+    Object.keys(answers).forEach(function(id) {
+      var btn = document.getElementById(id+'_'+answers[id]);
+      if (btn) btn.className = 'aq-btn selected';
+    });
+    var pct = Math.round((answered/15)*100);
+    document.getElementById('aq-progress-label').textContent = answered+' of 15 questions answered';
+    document.getElementById('aq-progress-pct').textContent = pct+'%';
+    document.getElementById('aq-progress-fill').style.width = pct+'%';
+    if (answered === 15) {
+      document.getElementById('aq-submit-btn').disabled = false;
+      document.getElementById('aq-submit-note').textContent = 'All questions answered — ready to see your score!';
+    }
+  }
+
+})();
+</script>
